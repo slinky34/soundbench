@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-11-29
+
+- The default port is now 1180, both on the host and inside the container. If you set `SOUNDBENCH_PORT` in `.env`, that still wins.
+
 ## 0.1.0 — 2026-11-29
 
 First release.

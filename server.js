@@ -10,7 +10,7 @@ const crypto = require('node:crypto');
 const { spawn } = require('node:child_process');
 
 const VERSION = require('./package.json').version;
-const PORT = Number(process.env.PORT || 8080);
+const PORT = Number(process.env.PORT || 1180);
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const LIB_DIR = path.join(DATA_DIR, 'library');
 const MAX_UPLOAD_MB = Number(process.env.MAX_UPLOAD_MB || 1024);

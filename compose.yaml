@@ -9,7 +9,7 @@ services:
     container_name: soundbench
     restart: unless-stopped
     ports:
-      - "${SOUNDBENCH_PORT:-8080}:8080"
+      - "${SOUNDBENCH_PORT:-1180}:1180"
     env_file:
       - path: .env
         required: false

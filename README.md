@@ -21,7 +21,7 @@ cp .env.example .env     # set AUTH_USER and AUTH_PASS
 docker compose up -d
 ```
 
-Then open `http://<server>:8080`. The image `ghcr.io/slinky34/soundbench` runs on amd64 and arm64. To update:
+Then open `http://<server>:1180`. The image `ghcr.io/slinky34/soundbench` runs on amd64 and arm64. To update:
 
 ```bash
 docker compose pull && docker compose up -d
@@ -31,7 +31,7 @@ To build the image yourself, clone the repo and swap `image:` for `build: .` in 
 
 | Setting | Default | What it does |
 |---|---|---|
-| `SOUNDBENCH_PORT` | `8080` | Port on the host |
+| `SOUNDBENCH_PORT` | `1180` | Port on the host |
 | `AUTH_USER` / `AUTH_PASS` | empty | Turns on a login prompt (HTTP Basic). Without these, **anyone who can reach the port can read, change and delete your files**. |
 | `MAX_UPLOAD_MB` | `1024` | Largest upload or export |
 
@@ -48,7 +48,7 @@ To use it from outside your network, put it behind a reverse proxy with HTTPS, s
 You need Node.js 20 or later. FFmpeg is optional, but without it you can only export WAV.
 
 ```bash
-npm start            # http://localhost:8080, files in ./data
+npm start            # http://localhost:1180, files in ./data
 npm test
 ```
 

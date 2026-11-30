@@ -1,6 +1,6 @@
 {
   "name": "soundbench",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Self-hosted browser audio editor: waveform editing, processing, effects and export to WAV, MP3, FLAC and more.",
   "private": true,
   "license": "MIT",
