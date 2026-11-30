@@ -1,0 +1,32 @@
+# Soundbench: self-hosted audio editor.
+#   First time:  copy .env.example to .env, set AUTH_USER and AUTH_PASS, then  docker compose up -d
+#   Update:      docker compose pull && docker compose up -d
+# Your files live in the "soundbench-data" volume, which updates never touch.
+services:
+  soundbench:
+    image: ghcr.io/slinky34/soundbench:latest
+    # build: .    # use this instead of image: to build from this folder
+    container_name: soundbench
+    restart: unless-stopped
+    ports:
+      - "${SOUNDBENCH_PORT:-8080}:8080"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - soundbench-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+
+volumes:
+  soundbench-data:
+    name: soundbench-data

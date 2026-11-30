@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soundbench</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="icon.svg" alt="" width="22" height="22"><span>Soundbench</span></div>
+    <div class="group">
+      <button data-cmd="open" title="Open a file from this computer (Ctrl+O)">Open</button>
+      <button data-cmd="library" title="Files stored on the server">Library</button>
+      <button data-cmd="new" title="New empty file">New</button>
+      <button data-cmd="save" title="Save over the library copy (Ctrl+S)">Save</button>
+      <button data-cmd="export" title="Render to WAV, MP3, FLAC, OGG, Opus or M4A (Ctrl+E)">Export…</button>
+    </div>
+    <div class="group">
+      <button data-cmd="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+      <button data-cmd="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+    </div>
+    <div class="group transport">
+      <button data-cmd="toStart" title="Go to start (Home)" aria-label="Go to start">⏮</button>
+      <button data-cmd="play" id="playBtn" class="primary" title="Play / stop (Space)" aria-label="Play">▶</button>
+      <button data-cmd="stop" title="Stop and return" aria-label="Stop">■</button>
+      <button data-cmd="toEnd" title="Go to end (End)" aria-label="Go to end">⏭</button>
+      <button data-cmd="loop" id="loopBtn" title="Loop the selection (L)" aria-pressed="false" aria-label="Loop">⟳</button>
+    </div>
+    <div class="clock">
+      <div id="clock" class="clock-main">0:00.000</div>
+      <div class="clock-sel"><span id="selInfo">No selection</span></div>
+    </div>
+    <canvas id="meter" class="meter" width="160" height="28" aria-label="Level meter"></canvas>
+    <div id="fileName" class="file-name">No file</div>
+  </header>
+
+  <nav class="ribbon" aria-label="Tools">
+    <section><h2>Edit</h2>
+      <button data-cmd="cut" title="Cut (Ctrl+X)">Cut</button>
+      <button data-cmd="copy" title="Copy (Ctrl+C)">Copy</button>
+      <button data-cmd="paste" title="Paste at the cursor, replacing any selection (Ctrl+V)">Paste</button>
+      <button data-cmd="mixPaste" title="Mix the clipboard into the audio at the cursor (Ctrl+M)">Mix…</button>
+      <button data-cmd="delete" title="Delete (Del)">Delete</button>
+      <button data-cmd="trim" title="Trim/Crop: keep only the selection (Ctrl+T)">Trim/Crop</button>
+      <button data-cmd="silence" title="Replace the selection with silence">Mute</button>
+      <button data-cmd="insertSilence" title="Insert silence at the cursor">Insert silence…</button>
+      <button data-cmd="marker" title="Drop a marker at the cursor (M)">Marker</button>
+    </section>
+    <section><h2>Process</h2>
+      <button data-cmd="normalize">Normalize…</button>
+      <button data-cmd="volume">Volume…</button>
+      <button data-cmd="fadeIn" title="Quick fade in">Fade in</button>
+      <button data-cmd="fadeOut" title="Quick fade out">Fade out</button>
+      <button data-cmd="fade">Fade curve…</button>
+      <button data-cmd="dcOffset">DC offset…</button>
+      <button data-cmd="autoTrim">Auto trim…</button>
+      <button data-cmd="reverse">Reverse</button>
+      <button data-cmd="invert" title="Invert/flip polarity">Invert</button>
+      <button data-cmd="channels">Channels…</button>
+      <button data-cmd="panWidth">Pan/width…</button>
+      <button data-cmd="pitch">Pitch/speed…</button>
+    </section>
+    <section><h2>Effects</h2>
+      <button data-cmd="graphicEq">Graphic EQ…</button>
+      <button data-cmd="filter">Filter…</button>
+      <button data-cmd="compressor">Compressor…</button>
+      <button data-cmd="gate">Noise gate…</button>
+      <button data-cmd="delay">Delay/echo…</button>
+      <button data-cmd="chorus">Chorus/flange…</button>
+      <button data-cmd="reverb">Reverb…</button>
+      <button data-cmd="distortion">Distortion…</button>
+    </section>
+    <section><h2>View</h2>
+      <button data-cmd="zoomIn" title="Zoom in (Up / Ctrl+wheel)" aria-label="Zoom in">＋</button>
+      <button data-cmd="zoomOut" title="Zoom out (Down)" aria-label="Zoom out">－</button>
+      <button data-cmd="zoomSel" title="Zoom to selection">Sel</button>
+      <button data-cmd="zoomFit" title="Show the whole file (F)">Fit</button>
+      <button data-cmd="stats" title="Peak, RMS, DC offset and clipping for the selection">Statistics</button>
+      <button data-cmd="help" title="Keyboard shortcuts">?</button>
+    </section>
+  </nav>
+
+  <main class="editor" id="editor">
+    <canvas id="ruler" class="ruler"></canvas>
+    <div class="wave-wrap">
+      <canvas id="wave" class="wave"></canvas>
+      <div id="empty" class="empty">
+        <p class="empty-title">Drop an audio file here</p>
+        <p>or <button data-cmd="open" class="linklike">open one</button> · <button data-cmd="library" class="linklike">browse the library</button> · <button data-cmd="new" class="linklike">start empty</button></p>
+        <p class="hint">WAV, MP3, FLAC, OGG, Opus, M4A/AAC, AIFF and anything else FFmpeg can read.</p>
+      </div>
+    </div>
+    <canvas id="overview" class="overview"></canvas>
+  </main>
+
+  <footer class="status">
+    <span id="stFormat">—</span>
+    <span id="stLength">—</span>
+    <span id="stZoom">—</span>
+    <span id="stMsg" class="st-msg"></span>
+    <span id="stServer" class="st-server"></span>
+  </footer>
+
+  <aside id="library" class="drawer" hidden aria-label="Library">
+    <div class="drawer-head">
+      <h2>Library</h2>
+      <button data-cmd="upload">Upload…</button>
+      <button data-cmd="closeLibrary" aria-label="Close">✕</button>
+    </div>
+    <input id="libSearch" type="search" placeholder="Filter files" aria-label="Filter files">
+    <ul id="libList" class="lib-list"></ul>
+  </aside>
+
+  <dialog id="dlg" class="dlg">
+    <form method="dialog" id="dlgForm">
+      <h2 id="dlgTitle"></h2>
+      <div id="dlgPresets" class="presets"></div>
+      <div id="dlgBody" class="dlg-body"></div>
+      <p id="dlgNote" class="dlg-note"></p>
+      <div class="dlg-actions">
+        <button type="button" id="dlgPreview">Preview</button>
+        <span class="spacer"></span>
+        <button value="cancel" id="dlgCancel" formnovalidate>Cancel</button>
+        <button value="ok" id="dlgOk" class="primary">Apply</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="busy" class="busy" hidden><div class="spinner"></div><span id="busyText">Working…</span></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="fileInput" accept="audio/*,video/*,.wav,.mp3,.flac,.ogg,.opus,.m4a,.aac,.aif,.aiff,.wma" hidden>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
