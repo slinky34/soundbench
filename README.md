@@ -90,6 +90,15 @@ Press `?` in the app for the full list.
 | GET | `/api/files/:id/decode` | Converted to 32-bit float WAV by FFmpeg |
 | POST | `/api/export?format=&…` | Encode a WAV body to `mp3`, `flac`, `ogg`, `opus`, `m4a` or `wav` |
 
+## Disclaimer
+
+- **No warranty.** This is a personal hobby project, provided **as is**, without warranty of any kind. You use it at your own risk. I'm not liable for lost data, broken setups, account problems or any other damage that comes from using it (see the license for the full terms). Keep backups.
+- **Unofficial.** Soundbench is an independent project. It is not affiliated with, endorsed by or sponsored by FFmpeg or any audio software or service. Those names and any related logos and trademarks belong to their owners and are used here only to describe what the app works with.
+- **Third-party services.** You are responsible for following the terms of service of anything you connect it to, and the laws where you live. Outside services can change or shut off their APIs at any time, which can break features without notice.
+- **AI-assisted code.** Much of this project was written with the help of AI coding tools (Anthropic's Claude) and then reviewed and tested by me. It can still contain bugs or security problems that a careful human author would have caught, so read the code before you trust it with anything important.
+- **Security.** Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+- **Third-party software.** Open-source components this project uses, and their licenses, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
