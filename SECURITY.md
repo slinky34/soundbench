@@ -14,9 +14,10 @@ Report it privately through GitHub instead: open the [Security tab](https://gith
 - steps to reproduce, or a proof of concept
 - the version you tested, and how you run it (Docker Compose, Portainer, etc.)
 
-Soundbench is a one-person hobby project, so there's no bug bounty and no guaranteed response time, but I'll look at every report and reply as soon as I can. Once a fix is released I'm happy to credit you in the changelog if you'd like.
+Soundbench is maintained by one person as a hobby project. There is no bug bounty and no guaranteed response time, but every report is read and answered as soon as possible. Reporters can be credited in the changelog on request.
 
 ## Running it safely
 
-- Soundbench has no login of its own. Keep it on your home network, or put it behind a reverse proxy that asks for a password before you expose it.
-- Anyone who can reach it can upload, change and delete files in its library, and uploads take up disk space, so don't leave it open to strangers.
+- Set `AUTH_USER` and `AUTH_PASS` (see `.env.example`) before anyone else can reach it. Without them Soundbench has no login, so anyone who can open the page can upload, change and delete files in its library.
+- Keep it on your home network, or put it behind a reverse proxy with HTTPS so the password isn't sent in plain text.
+- Uploads take up disk space. Lower `MAX_UPLOAD_MB` if you share it with people you don't fully trust.
